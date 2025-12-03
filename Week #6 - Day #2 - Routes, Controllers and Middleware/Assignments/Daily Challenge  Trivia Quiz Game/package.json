@@ -1,0 +1,21 @@
+{
+  "name": "trivia-quiz-game",
+  "version": "1.0.0",
+  "description": "Interactive Trivia Quiz Game with Express.js and Router",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "body-parser": "^1.20.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["express", "router", "trivia", "quiz", "game"],
+  "author": "Student",
+  "license": "MIT"
+}
