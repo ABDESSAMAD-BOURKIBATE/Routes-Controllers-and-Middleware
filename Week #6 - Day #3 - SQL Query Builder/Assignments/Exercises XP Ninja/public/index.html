@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background">
+        <div class="gradient gradient-one"></div>
+        <div class="gradient gradient-two"></div>
+        <div class="gradient gradient-three"></div>
+        <div class="grid-pattern"></div>
+    </div>
+
+    <div class="container glass-card">
+        <header class="app-header">
+            <div class="badge-chip">Interactive</div>
+            <h1><span>🧠</span> Quiz Galaxy</h1>
+            <p class="subtitle">Challenge yourself, unlock achievements, and rise to the leaderboard.</p>
+        </header>
+
+        <main id="app">
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="screen active">
+                <div class="welcome-content">
+                    <div class="welcome-illustration">
+                        <div class="planet"></div>
+                        <div class="orbit orbit-one"></div>
+                        <div class="orbit orbit-two"></div>
+                        <div class="satellite"></div>
+                    </div>
+                    <h2>Welcome to Quiz Galaxy</h2>
+                    <p>Test your knowledge with immersive multiple-choice challenges crafted just for you.</p>
+                    <p class="highlight">Press start and begin your journey through the cosmos of trivia.</p>
+                    <div class="cta-group">
+                        <button id="start-quiz-btn" class="btn btn-primary">Start Adventure</button>
+                        <button class="btn btn-ghost" type="button" data-scroll="learn-more">How it works</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div id="quiz-screen" class="screen">
+                <div class="quiz-top">
+                    <div class="info-card score-card">
+                        <span class="label">Current Score</span>
+                        <span id="score-display" class="value">Score: 0</span>
+                    </div>
+                    <div class="info-card question-card">
+                        <span class="label">Progress</span>
+                        <span id="question-counter" class="value">Question 1 of 5</span>
+                        <div class="progress-bar">
+                            <div id="progress" class="progress"></div>
+                        </div>
+                    </div>
+                    <div class="info-card streak-card">
+                        <span class="label">Keep Going!</span>
+                        <span class="value" id="motivation-text">You got this 💪</span>
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <h2 id="question-text">Loading question...</h2>
+                    <p class="question-subtext">Select the most accurate answer below to continue your journey.</p>
+                    <div id="options-container" class="options-container">
+                        <!-- Options will be inserted here -->
+                    </div>
+                    <div class="actions">
+                        <button id="submit-answer-btn" class="btn btn-primary" disabled>Submit Answer</button>
+                        <button class="btn btn-ghost" type="button" id="skip-info" disabled>Skips coming soon</button>
+                    </div>
+                </div>
+
+                <div id="feedback" class="feedback hidden">
+                    <div id="feedback-content"></div>
+                    <button id="next-question-btn" class="btn btn-secondary">Next Question</button>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results-screen" class="screen">
+                <div class="results-content">
+                    <div class="trophy"></div>
+                    <h2>Mission Complete!</h2>
+                    <p class="results-tagline">You've navigated the galaxy of knowledge.</p>
+                    <div id="final-score" class="final-score"></div>
+                    <div id="performance-message" class="performance-message"></div>
+                    <div class="cta-group">
+                        <button id="restart-quiz-btn" class="btn btn-primary">Play Again</button>
+                        <button class="btn btn-ghost" type="button" onclick="window.location.reload()">Return Home</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Screen -->
+            <div id="loading-screen" class="screen">
+                <div class="loading-content">
+                    <div class="spinner"></div>
+                    <p>Preparing your next challenge...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

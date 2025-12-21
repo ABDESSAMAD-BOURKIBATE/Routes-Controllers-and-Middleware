@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>User Login</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Welcome Back</h1>
+      <p class="description">Enter your username and password to sign in.</p>
+      <form id="loginForm" novalidate>
+        <label>
+          Username
+          <input type="text" name="username" autocomplete="username" required />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" disabled>Login</button>
+      </form>
+      <div class="output" id="loginOutput" role="status" aria-live="polite"></div>
+      <nav>
+        <a href="register.html">Need an account? Register</a>
+      </nav>
+    </main>
+    <script>
+      (function () {
+        const form = document.getElementById('loginForm');
+        const submitButton = form.querySelector('button[type="submit"]');
+        const output = document.getElementById('loginOutput');
+        const inputs = Array.from(form.querySelectorAll('input'));
+
+        function renderMessage(type, message) {
+          output.textContent = message;
+          output.className = `output show ${type}`;
+        }
+
+        function updateSubmitState() {
+          const hasEmptyField = inputs.some((input) => !input.value.trim());
+          submitButton.disabled = hasEmptyField;
+        }
+
+        form.addEventListener('input', updateSubmitState);
+        updateSubmitState();
+
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+
+          const payload = {
+            username: form.username.value.trim(),
+            password: form.password.value
+          };
+
+          submitButton.disabled = true;
+          renderMessage('success', 'Signing in...');
+
+          try {
+            const response = await fetch('/api/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+              renderMessage('success', result.message || 'Login successful.');
+              form.reset();
+            } else {
+              renderMessage('error', result.message || 'Login failed.');
+            }
+          } catch (error) {
+            renderMessage('error', 'Unable to reach the server. Please try again.');
+          } finally {
+            updateSubmitState();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

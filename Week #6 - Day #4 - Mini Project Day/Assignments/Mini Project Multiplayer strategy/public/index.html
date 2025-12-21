@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لعبة الإستراتيجية متعددة اللاعبين</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+    <header>
+      <div class="header-content">
+        <div>
+          <h1>لعبة الإستراتيجية متعددة اللاعبين</h1>
+          <p>منصة رسمية للمعارك التكتيكية على شبكة 10×10 مع نظام تناوب منظم.</p>
+        </div>
+        <div class="header-meta">
+          <span class="badge">إصدار تجريبي</span>
+          <span class="badge badge-neutral">مرخص لعام 2025</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>الحساب</h2>
+        <form id="register-form" class="card">
+          <h3>تسجيل حساب جديد</h3>
+          <label>اسم المستخدم
+            <input type="text" id="register-username" required maxlength="16" />
+          </label>
+          <label>كلمة المرور
+            <input type="password" id="register-password" required maxlength="24" />
+          </label>
+          <button type="submit">تسجيل</button>
+        </form>
+
+        <form id="login-form" class="card">
+          <h3>تسجيل الدخول</h3>
+          <label>اسم المستخدم
+            <input type="text" id="login-username" required />
+          </label>
+          <label>كلمة المرور
+            <input type="password" id="login-password" required />
+          </label>
+          <button type="submit">دخول</button>
+        </form>
+
+        <div id="auth-status" class="status"></div>
+      </section>
+
+      <section class="panel">
+        <h2>الجلسة</h2>
+        <div class="card actions">
+          <button id="create-session" disabled>إنشاء جلسة جديدة</button>
+          <input type="text" id="join-id" placeholder="معرّف الجلسة" />
+          <button id="join-session" disabled>الانضمام إلى جلسة</button>
+        </div>
+        <div id="session-info" class="card session-info"></div>
+      </section>
+
+      <section class="panel board-panel">
+        <div class="panel-header">
+          <h2>ساحة اللعب</h2>
+          <div class="panel-legend" aria-hidden="true">
+            <span class="legend-item"><span class="legend-dot legend-player1"></span> لاعب 1</span>
+            <span class="legend-item"><span class="legend-dot legend-player2"></span> لاعب 2</span>
+            <span class="legend-item"><span class="legend-dot legend-base"></span> قاعدة</span>
+            <span class="legend-item"><span class="legend-dot legend-obstacle"></span> عائق</span>
+          </div>
+        </div>
+
+        <div class="board-shell">
+          <div id="board" class="board" aria-label="شبكة اللعبة"></div>
+          <div class="board-grid">
+            <div id="controls" class="controls card">
+              <h3>التحكم</h3>
+              <p class="controls-hint">اختر اتجاه الحركة أو نفّذ الهجوم عند الاقتراب من قاعدة الخصم.</p>
+              <div class="control-grid">
+                <button data-direction="up" aria-label="تحرك إلى الأعلى">↑</button>
+                <div></div>
+                <button data-direction="right" aria-label="تحرك إلى اليمين">→</button>
+                <button data-direction="left" aria-label="تحرك إلى اليسار">←</button>
+                <div></div>
+                <button data-direction="down" aria-label="تحرك إلى الأسفل">↓</button>
+              </div>
+              <button id="attack" class="attack">هجوم القاعدة</button>
+              <p id="turn-indicator">الدور: -</p>
+            </div>
+            <div id="log" class="log card" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 أكاديمية الألعاب التكتيكية. جميع الحقوق محفوظة.</p>
+    </footer>
+    </div>
+
+    <template id="log-entry-template">
+      <div class="log-entry">
+        <time></time>
+        <span class="player"></span>
+        <span class="detail"></span>
+      </div>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>User Registration</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Create Account</h1>
+      <p class="description">Fill in every field to register a new user.</p>
+      <form id="registerForm" novalidate>
+        <label>
+          First Name
+          <input type="text" name="firstName" autocomplete="given-name" required />
+        </label>
+        <label>
+          Last Name
+          <input type="text" name="lastName" autocomplete="family-name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+        <label>
+          Username
+          <input type="text" name="username" autocomplete="username" required />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" autocomplete="new-password" minlength="6" required />
+        </label>
+        <button type="submit" disabled>Register</button>
+      </form>
+      <div class="output" id="registerOutput" role="status" aria-live="polite"></div>
+      <nav>
+        <a href="login.html">Already have an account? Log in</a>
+      </nav>
+    </main>
+    <script>
+      (function () {
+        const form = document.getElementById('registerForm');
+        const submitButton = form.querySelector('button[type="submit"]');
+        const output = document.getElementById('registerOutput');
+        const inputs = Array.from(form.querySelectorAll('input'));
+
+        function renderMessage(type, message) {
+          output.textContent = message;
+          output.className = `output show ${type}`;
+        }
+
+        function updateSubmitState() {
+          const hasEmptyField = inputs.some((input) => !input.value.trim());
+          submitButton.disabled = hasEmptyField;
+        }
+
+        form.addEventListener('input', updateSubmitState);
+        updateSubmitState();
+
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+
+          const payload = {
+            firstName: form.firstName.value.trim(),
+            lastName: form.lastName.value.trim(),
+            email: form.email.value.trim(),
+            username: form.username.value.trim(),
+            password: form.password.value
+          };
+
+          submitButton.disabled = true;
+          renderMessage('success', 'Submitting...');
+
+          try {
+            const response = await fetch('/api/register', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+              renderMessage('success', result.message || 'User registered successfully.');
+              form.reset();
+            } else {
+              renderMessage('error', result.message || 'Registration failed.');
+            }
+          } catch (error) {
+            renderMessage('error', 'Unable to submit form. Please try again.');
+          } finally {
+            updateSubmitState();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

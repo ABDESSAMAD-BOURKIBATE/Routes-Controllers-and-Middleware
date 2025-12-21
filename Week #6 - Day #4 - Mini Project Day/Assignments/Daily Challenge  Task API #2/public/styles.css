@@ -1,0 +1,133 @@
+:root {
+  color-scheme: light dark;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  font-size: 16px;
+  --bg: #0f172a;
+  --card: rgba(15, 23, 42, 0.85);
+  --text: #e2e8f0;
+  --accent: #38bdf8;
+  --danger: #f87171;
+  --success: #4ade80;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1d4ed8, #a855f7);
+  color: var(--text);
+}
+
+main {
+  background-color: var(--card);
+  border-radius: 16px;
+  padding: 32px;
+  width: min(420px, 90vw);
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(24px);
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 1.75rem;
+  text-align: center;
+}
+
+p.description {
+  margin-top: 0;
+  margin-bottom: 24px;
+  text-align: center;
+  color: rgba(226, 232, 240, 0.85);
+}
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+  color: rgba(226, 232, 240, 0.9);
+}
+
+input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(226, 232, 240, 0.2);
+  background-color: rgba(15, 23, 42, 0.6);
+  color: inherit;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+button {
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #0f172a;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+  box-shadow: none;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 15px 25px rgba(56, 189, 248, 0.3);
+}
+
+nav {
+  margin-top: 20px;
+  text-align: center;
+}
+
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.output {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(226, 232, 240, 0.1);
+  display: none;
+}
+
+.output.show {
+  display: block;
+}
+
+.output.success {
+  border-color: rgba(74, 222, 128, 0.6);
+  color: var(--success);
+}
+
+.output.error {
+  border-color: rgba(248, 113, 113, 0.6);
+  color: var(--danger);
+}

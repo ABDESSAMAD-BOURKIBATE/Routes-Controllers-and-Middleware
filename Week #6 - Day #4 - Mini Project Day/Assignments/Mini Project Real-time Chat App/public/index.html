@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbit Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="overlay" id="join-overlay">
+    <div class="join-card">
+      <div class="join-header">
+        <span class="badge">Real-time</span>
+        <h1>Orbit Chat</h1>
+        <p>Pick a nickname and jump into a room to start chatting instantly.</p>
+      </div>
+      <form id="join-form" class="join-form">
+        <label class="field">
+          <span>Nickname</span>
+          <input id="username" name="username" type="text" placeholder="e.g. Luna" maxlength="20" required />
+        </label>
+        <label class="field">
+          <span>Room</span>
+          <input id="room" name="room" type="text" placeholder="e.g. galaxy" maxlength="30" required />
+        </label>
+        <div class="room-presets" aria-label="Quick room suggestions">
+          <button type="button" data-room="general">#general</button>
+          <button type="button" data-room="games">#games</button>
+          <button type="button" data-room="music">#music</button>
+          <button type="button" data-room="random">#random</button>
+        </div>
+        <p class="form-hint" id="overlay-hint">You can create a new room by typing its name.</p>
+        <button type="submit" class="primary-btn">Enter Chat</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app hidden" id="chat-app">
+    <aside class="sidebar">
+      <div class="room-info">
+        <div>
+          <span class="label">You are chatting in</span>
+          <h2 id="room-name">Room</h2>
+        </div>
+        <button id="leave-btn" class="ghost-btn" type="button">Leave</button>
+      </div>
+
+      <div class="users-panel">
+        <div class="panel-header">
+          <h3>Active users</h3>
+          <span id="user-count" class="badge-counter">0</span>
+        </div>
+        <ul id="users" aria-live="polite"></ul>
+      </div>
+    </aside>
+
+    <main class="chat-area">
+      <header class="chat-header">
+        <div class="chat-status">
+          <span class="dot" id="status-dot"></span>
+          <span id="status-text">Connected</span>
+        </div>
+        <div id="typing-indicator" class="typing hidden">Someone is typing…</div>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite" aria-relevant="additions"></section>
+
+      <form id="message-form" autocomplete="off" class="message-form">
+        <input id="message-input" type="text" placeholder="Type a message" maxlength="500" required />
+        <button type="submit" class="primary-btn">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="assertive"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
